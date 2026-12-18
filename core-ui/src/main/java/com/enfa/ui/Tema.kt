@@ -1,4 +1,4 @@
-package com.enfa.sucursal.ui
+package com.enfa.ui
 
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults

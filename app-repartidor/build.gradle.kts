@@ -38,7 +38,8 @@ android {
 }
 
 dependencies {
-    implementation(project(":core"))
+    implementation(project(":core-ui"))
+    implementation(libs.firebase.messaging)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

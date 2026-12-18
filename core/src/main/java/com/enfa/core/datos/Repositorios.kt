@@ -6,7 +6,6 @@ import com.enfa.core.modelo.Pedido
 import com.enfa.core.modelo.Repartidor
 import com.enfa.core.modelo.ResultadoAceptar
 import com.enfa.core.modelo.Sucursal
-import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
@@ -20,17 +19,10 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.tasks.await
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.coroutines.resume
-
-interface SesionRepository {
-    /** Identificador del dispositivo en Firebase (sesión anónima). */
-    suspend fun uid(): String
-}
 
 interface PedidosRepository {
     fun observarPendientes(): Flow<List<Pedido>>
@@ -40,19 +32,6 @@ interface PedidosRepository {
     suspend fun aceptar(pedidoId: String, repartidor: Repartidor): ResultadoAceptar
     suspend fun marcarEntregado(pedidoId: String)
     suspend fun cancelar(pedidoId: String)
-}
-
-@Singleton
-class FirebaseSesion @Inject constructor(
-    private val auth: FirebaseAuth,
-) : SesionRepository {
-    private val candado = Mutex()
-
-    override suspend fun uid(): String = candado.withLock {
-        auth.currentUser?.uid
-            ?: auth.signInAnonymously().await().user?.uid
-            ?: error("No se pudo iniciar sesión en Firebase")
-    }
 }
 
 @Singleton

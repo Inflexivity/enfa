@@ -19,7 +19,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -64,7 +64,7 @@ class RepartidorViewModel @Inject constructor(
         }
         viewModelScope.launch {
             // Primero la sesión: las reglas de Firebase no dejan leer sin ella.
-            flow { emit(sesion.uid()) }
+            sesion.usuario.filterNotNull()
                 .flatMapLatest { pedidos.observarPendientes() }
                 .catch { _estado.update { it.copy(cargando = false, error = "No se pudieron cargar los pedidos. Revisa tu conexión.") } }
                 .collect { lista ->
@@ -73,7 +73,7 @@ class RepartidorViewModel @Inject constructor(
                 }
         }
         viewModelScope.launch {
-            flow { emit(sesion.uid()) }
+            sesion.usuario.filterNotNull()
                 .flatMapLatest { uid -> pedidos.observarDeRepartidor(uid) }
                 .catch { /* el error ya se muestra en la otra lista */ }
                 .collect { lista ->

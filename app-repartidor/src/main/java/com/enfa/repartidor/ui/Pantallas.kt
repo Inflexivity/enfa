@@ -1,6 +1,10 @@
 package com.enfa.repartidor.ui
 
 import androidx.compose.foundation.Image
+import com.enfa.ui.RojoEnfa
+import com.enfa.ui.AzulPuntoAPunto
+import com.enfa.ui.VerdeEntrega
+import com.enfa.ui.ChipEstado
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material.icons.filled.Edit
@@ -66,8 +71,8 @@ import com.enfa.core.modelo.Repartidor
 import com.enfa.core.modelo.Telefono
 import com.enfa.core.modelo.TipoPedido
 import com.enfa.repartidor.Acciones
-import com.enfa.repartidor.Notificador
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -87,7 +92,7 @@ fun PerfilScreen(inicial: Repartidor?, guardar: (String, String) -> Boolean, can
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Image(
-                painter = painterResource(com.enfa.core.R.drawable.enfa_logo),
+                painter = painterResource(com.enfa.ui.R.drawable.enfa_logo),
                 contentDescription = "ENFA",
                 modifier = Modifier.fillMaxWidth().height(140.dp).clip(RoundedCornerShape(12.dp)),
             )
@@ -134,6 +139,7 @@ fun PrincipalScreen(
     entregar: (Pedido) -> Unit,
     mensajeMostrado: () -> Unit,
     editarPerfil: () -> Unit,
+    cerrarSesion: () -> Unit,
 ) {
     val context = LocalContext.current
     val snackbar = remember { SnackbarHostState() }
@@ -142,7 +148,10 @@ fun PrincipalScreen(
     LaunchedEffect(Unit) {
         eventos.collect { evento ->
             when (evento) {
-                is EventoRepartidor.PedidosNuevos -> Notificador.avisar(context, evento.cantidad)
+                // Con la app abierta basta un aviso en pantalla; con la app cerrada avisa Firebase Cloud Messaging.
+                is EventoRepartidor.PedidosNuevos -> launch {
+                    snackbar.showSnackbar(if (evento.cantidad == 1) "Llegó un pedido nuevo" else "Llegaron ${evento.cantidad} pedidos nuevos")
+                }
                 EventoRepartidor.IrAMisPedidos -> pestana = 1
             }
         }
@@ -163,7 +172,10 @@ fun PrincipalScreen(
                         estado.perfil?.let { Text(it.nombre, style = MaterialTheme.typography.bodySmall) }
                     }
                 },
-                actions = { IconButton(onClick = editarPerfil) { Icon(Icons.Default.Edit, contentDescription = "Editar mis datos") } },
+                actions = {
+                    IconButton(onClick = editarPerfil) { Icon(Icons.Default.Edit, contentDescription = "Editar mis datos") }
+                    IconButton(onClick = cerrarSesion) { Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = "Cerrar sesión") }
+                },
             )
         },
         snackbarHost = { SnackbarHost(snackbar) },

@@ -1,25 +1,19 @@
 package com.enfa.repartidor
 
-import android.Manifest
-import android.annotation.SuppressLint
 import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.widget.Toast
-import androidx.core.app.NotificationCompat
-import androidx.core.app.NotificationManagerCompat
-import androidx.core.content.ContextCompat
 import com.enfa.core.modelo.Mapas
 import com.enfa.core.modelo.Telefono
 
 object Notificador {
-    private const val CANAL = "pedidos_nuevos"
-    private const val ID = 1001
+    /** Debe coincidir con `channelId` en functions/index.js. */
+    const val CANAL = "pedidos_nuevos"
+    const val TEMA_PEDIDOS = "pedidos"
 
     fun crearCanal(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -28,29 +22,6 @@ object Notificador {
             }
             context.getSystemService(NotificationManager::class.java).createNotificationChannel(canal)
         }
-    }
-
-    @SuppressLint("MissingPermission")
-    fun avisar(context: Context, cantidad: Int) {
-        val permitido = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
-        if (!permitido) return
-
-        val abrir = PendingIntent.getActivity(
-            context,
-            0,
-            Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-        )
-        val notificacion = NotificationCompat.Builder(context, CANAL)
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setContentTitle("ENFA")
-            .setContentText(if (cantidad == 1) "Hay un pedido nuevo" else "Hay $cantidad pedidos nuevos")
-            .setPriority(NotificationCompat.PRIORITY_HIGH)
-            .setContentIntent(abrir)
-            .setAutoCancel(true)
-            .build()
-        NotificationManagerCompat.from(context).notify(ID, notificacion)
     }
 }
 

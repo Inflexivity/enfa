@@ -1,6 +1,7 @@
 package com.enfa.repartidor
 
 import com.enfa.core.datos.PedidosRepository
+import com.enfa.core.datos.ResultadoSesion
 import com.enfa.core.datos.SesionRepository
 import com.enfa.core.modelo.EstadoPedido
 import com.enfa.core.modelo.NuevoPedido
@@ -17,6 +18,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -66,7 +68,14 @@ private class PerfilFalso : PerfilRepartidorRepository {
 class RepartidorViewModelTest {
 
     private val pedidos = PedidosFalsos()
-    private val sesion = object : SesionRepository { override suspend fun uid() = "r1" }
+    private val sesion = object : SesionRepository {
+        override val usuario: Flow<String?> = flowOf("r1")
+        override suspend fun uid() = "r1"
+        override suspend fun iniciarSesion(correo: String, contrasena: String) = ResultadoSesion.Ok
+        override suspend fun registrarse(correo: String, contrasena: String) = ResultadoSesion.Ok
+        override suspend fun recuperarContrasena(correo: String) = ResultadoSesion.Ok
+        override fun cerrarSesion() = Unit
+    }
 
     @Before fun antes() = Dispatchers.setMain(UnconfinedTestDispatcher())
     @After fun despues() = Dispatchers.resetMain()

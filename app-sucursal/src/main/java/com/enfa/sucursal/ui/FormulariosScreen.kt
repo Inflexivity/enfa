@@ -1,6 +1,8 @@
 package com.enfa.sucursal.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import com.enfa.ui.RojoEnfa
+import com.enfa.ui.AzulPuntoAPunto
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize

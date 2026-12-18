@@ -24,7 +24,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -53,7 +53,7 @@ class InicioViewModel @Inject constructor(
     private val mensaje = MutableStateFlow<String?>(null)
 
     private val misPedidos: Flow<Result<List<Pedido>>> =
-        flow { emit(sesion.uid()) }
+        sesion.usuario.filterNotNull()
             .flatMapLatest { uid -> pedidos.observarDeSucursal(uid) }
             .map { Result.success(it) }
             .catch { emit(Result.failure(it)) }

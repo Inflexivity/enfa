@@ -14,4 +14,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "ENFA"
-include(":core", ":app-sucursal", ":app-repartidor")
+include(":core", ":core-ui", ":app-sucursal", ":app-repartidor")

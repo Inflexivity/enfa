@@ -1,6 +1,7 @@
 package com.enfa.sucursal
 
 import android.app.Application
+import com.enfa.ui.TemaEnfa
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -25,7 +26,7 @@ import com.enfa.sucursal.ui.InicioScreen
 import com.enfa.sucursal.ui.NuevoPedidoScreen
 import com.enfa.sucursal.ui.NuevoPedidoViewModel
 import com.enfa.sucursal.ui.PerfilScreen
-import com.enfa.sucursal.ui.TemaEnfa
+import com.enfa.ui.sesion.PuertaDeSesion
 import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.launch
@@ -38,12 +39,16 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { TemaEnfa { AppSucursal() } }
+        setContent {
+            TemaEnfa {
+                PuertaDeSesion(nombreApp = "Sucursales") { cerrarSesion -> AppSucursal(cerrarSesion) }
+            }
+        }
     }
 }
 
 @Composable
-private fun AppSucursal() {
+private fun AppSucursal(cerrarSesion: () -> Unit) {
     val nav = rememberNavController()
     val snackbar = remember { SnackbarHostState() }
     val alcance = rememberCoroutineScope()
@@ -55,6 +60,7 @@ private fun AppSucursal() {
                     snackbar = snackbar,
                     irAPerfil = { nav.navigate("perfil") },
                     irANuevo = { tipo -> nav.navigate("nuevo/${tipo.name}") },
+                    cerrarSesion = cerrarSesion,
                 )
             }
             composable("perfil") { PerfilScreen(volver = { nav.popBackStack() }) }

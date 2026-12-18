@@ -1,6 +1,7 @@
 package com.enfa.sucursal.ui
 
 import androidx.compose.foundation.Image
+import com.enfa.ui.ChipEstado
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -59,6 +61,7 @@ fun InicioScreen(
     snackbar: SnackbarHostState,
     irAPerfil: () -> Unit,
     irANuevo: (TipoPedido) -> Unit,
+    cerrarSesion: () -> Unit,
     viewModel: InicioViewModel = hiltViewModel(),
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
@@ -82,6 +85,9 @@ fun InicioScreen(
                 },
                 actions = {
                     IconButton(onClick = irAPerfil) { Icon(Icons.Default.Edit, contentDescription = "Datos de la sucursal") }
+                    IconButton(onClick = cerrarSesion) {
+                        Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = "Cerrar sesión")
+                    }
                 },
             )
         },
@@ -93,7 +99,7 @@ fun InicioScreen(
         ) {
             item {
                 Image(
-                    painter = painterResource(com.enfa.core.R.drawable.enfa_logo),
+                    painter = painterResource(com.enfa.ui.R.drawable.enfa_logo),
                     contentDescription = "ENFA Entregas y Envíos",
                     modifier = Modifier.fillMaxWidth().height(140.dp).clip(RoundedCornerShape(12.dp)),
                 )

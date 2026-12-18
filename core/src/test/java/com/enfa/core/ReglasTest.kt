@@ -1,6 +1,7 @@
 package com.enfa.core
 
 import com.enfa.core.datos.PedidoDto
+import com.enfa.core.datos.ValidadorSesion
 import com.enfa.core.datos.aDominio
 import com.enfa.core.datos.aMapa
 import com.enfa.core.modelo.Campo
@@ -13,6 +14,7 @@ import com.enfa.core.modelo.Telefono
 import com.enfa.core.modelo.TipoPedido
 import com.enfa.core.modelo.ValidadorPedido
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -72,6 +74,14 @@ class ReglasTest {
             "https://www.google.com/maps/dir/?api=1&origin=Av.%20Ju%C3%A1rez%2010&destination=Calle%205%20%2320&travelmode=driving",
             Mapas.urlRuta("Av. Juárez 10", "Calle 5 #20"),
         )
+    }
+
+    @Test
+    fun `valida correo y contrasena`() {
+        assertTrue(ValidadorSesion.correoValido(" ana@enfa.mx "))
+        assertFalse(ValidadorSesion.correoValido("ana@enfa"))
+        assertFalse(ValidadorSesion.contrasenaValida("12345"))
+        assertTrue(ValidadorSesion.contrasenaValida("123456"))
     }
 
     @Test
