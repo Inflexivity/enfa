@@ -1,0 +1,14 @@
+{
+  "rules": {
+    "pedidos": {
+      ".read": "auth != null",
+      ".indexOn": ["estado", "sucursalId", "repartidorId"],
+      "$pedidoId": {
+        ".write": "auth != null && ((!data.exists() && newData.child('sucursalId').val() === auth.uid && newData.child('estado').val() === 'PENDIENTE') || (data.child('estado').val() === 'PENDIENTE' && newData.child('estado').val() === 'ACEPTADO' && newData.child('repartidorId').val() === auth.uid) || (data.child('estado').val() === 'ACEPTADO' && data.child('repartidorId').val() === auth.uid && newData.child('estado').val() === 'ENTREGADO') || (data.child('estado').val() === 'PENDIENTE' && data.child('sucursalId').val() === auth.uid && newData.child('estado').val() === 'CANCELADO'))",
+        ".validate": "newData.hasChildren(['tipo', 'estado', 'sucursalId', 'cliente', 'descripcion', 'direccionEntrega'])",
+        "descripcion": { ".validate": "newData.isString() && newData.val().length <= 300" },
+        "monto": { ".validate": "newData.isNumber() && newData.val() >= 0" }
+      }
+    }
+  }
+}
