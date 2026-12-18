@@ -6,6 +6,7 @@ import com.enfa.core.datos.aMapa
 import com.enfa.core.modelo.Campo
 import com.enfa.core.modelo.EstadoPedido
 import com.enfa.core.modelo.Formatos
+import com.enfa.core.modelo.Mapas
 import com.enfa.core.modelo.NuevoPedido
 import com.enfa.core.modelo.Sucursal
 import com.enfa.core.modelo.Telefono
@@ -63,6 +64,14 @@ class ReglasTest {
     @Test
     fun `ignora registros con tipo desconocido`() {
         assertNull(PedidoDto(tipo = "OTRO", estado = "PENDIENTE").aDominio("x"))
+    }
+
+    @Test
+    fun `arma la ruta de google maps`() {
+        assertEquals(
+            "https://www.google.com/maps/dir/?api=1&origin=Av.%20Ju%C3%A1rez%2010&destination=Calle%205%20%2320&travelmode=driving",
+            Mapas.urlRuta("Av. Juárez 10", "Calle 5 #20"),
+        )
     }
 
     @Test

@@ -22,7 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Map
+import androidx.compose.material.icons.filled.Directions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -207,8 +207,10 @@ fun PrincipalScreen(
                             IconButton(onClick = { Acciones.llamar(context, pedido.sucursal.telefono) }) {
                                 Icon(Icons.Default.Call, contentDescription = "Llamar a la sucursal")
                             }
-                            IconButton(onClick = { Acciones.mapa(context, pedido.direccionEntrega) }) {
-                                Icon(Icons.Default.Map, contentDescription = "Ver la entrega en el mapa")
+                            IconButton(onClick = {
+                                Acciones.ruta(context, pedido.direccionRecoleccion, pedido.direccionEntrega)
+                            }) {
+                                Icon(Icons.Default.Directions, contentDescription = "Cómo llegar")
                             }
                             if (pedido.estado == EstadoPedido.ACEPTADO) {
                                 Button(

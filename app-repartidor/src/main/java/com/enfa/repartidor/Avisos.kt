@@ -14,6 +14,7 @@ import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import com.enfa.core.modelo.Mapas
 import com.enfa.core.modelo.Telefono
 
 object Notificador {
@@ -61,8 +62,8 @@ object Acciones {
     fun llamar(context: Context, telefono: String) =
         abrir(context, Intent(Intent.ACTION_DIAL, Uri.parse("tel:${Telefono.digitos(telefono)}")))
 
-    fun mapa(context: Context, direccion: String) =
-        abrir(context, Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode(direccion))))
+    fun ruta(context: Context, origen: String, destino: String) =
+        abrir(context, Intent(Intent.ACTION_VIEW, Uri.parse(Mapas.urlRuta(origen, destino))))
 
     private fun abrir(context: Context, intent: Intent) {
         runCatching { context.startActivity(intent) }

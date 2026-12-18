@@ -51,6 +51,20 @@ object Telefono {
             URLEncoder.encode(mensaje, "UTF-8").replace("+", "%20")
 }
 
+object Mapas {
+    /**
+     * Abre Google Maps con la ruta de recolección a entrega. Usa la URL pública de Maps,
+     * así que no necesita llave de API y funciona aunque el teléfono no tenga la app (abre el navegador).
+     */
+    fun urlRuta(origen: String, destino: String): String =
+        "https://www.google.com/maps/dir/?api=1" +
+            "&origin=" + codificar(origen) +
+            "&destination=" + codificar(destino) +
+            "&travelmode=driving"
+
+    private fun codificar(texto: String) = URLEncoder.encode(texto.trim(), "UTF-8").replace("+", "%20")
+}
+
 object Formatos {
     private val moneda: NumberFormat = NumberFormat.getCurrencyInstance(Locale("es", "MX"))
 
