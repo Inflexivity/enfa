@@ -1,0 +1,17 @@
+{
+  "name": "enfa-functions",
+  "description": "Cloud Functions de ENFA: avisos push de pedidos nuevos",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": "20"
+  },
+  "scripts": {
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^6.1.1"
+  }
+}
